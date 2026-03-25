@@ -1,22 +1,36 @@
 import sys
 
-if __name__ == "__main__":
-    lst = sys.argv
-    args = []
-
+def main():
     print("=== Player Score Analytics ===")
-    if len(lst) == 1:
-        print("No scores provided. Usage: python3 ft_score_analytics.py <score1> <score2> ...")
-    else:
+    
+    arguments = sys.argv[1:]
+    scores = []
+
+    for arg in arguments:
         try:
-            for e in lst[1:]:
-                args += [int(e)]
-            print(f"Scores processed:", args)
-            print(f"Total players: {len(args)}")
-            print(f"Total score: {sum(args)}")
-            print(f"Average score: {sum(args)/len(args)}")
-            print(f"High score: {max(args)}")
-            print(f"Low score: {min(args)}")
-            print(f"Score range: {max(args) - min(args)}")
+            val = int(arg)
+            scores = scores + [val]
         except ValueError:
-            print(f"oops, I typed {e} instead of a number")
+            print(f"Invalid parameter: '{arg}'")
+
+    if len(scores) == 0:
+        print("No scores provided. Usage: python3 ft_score_analytics.py <score1> <score2> ...")
+        return
+
+    total_pts = sum(scores)
+    nb_players = len(scores)
+    avg = total_pts / nb_players
+    high = max(scores)
+    low = min(scores)
+    score_range = high - low
+
+    print(f"Scores processed: {scores}")
+    print(f"Total players: {nb_players}")
+    print(f"Total score: {total_pts}")
+    print(f"Average score: {avg}")
+    print(f"High score: {high}")
+    print(f"Low score: {low}")
+    print(f"Score range: {score_range}")
+
+if __name__ == "__main__":
+    main()

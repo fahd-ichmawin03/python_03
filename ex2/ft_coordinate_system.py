@@ -1,54 +1,37 @@
 import math
 
+def get_player_pos() -> tuple:
+    while True:
+        entree = input("Enter new coordinates as floats in format 'x,y,z': ")
+        parties = entree.split(",")
+        if len(parties) != 3:
+            print("Invalid syntax")
+            continue
+        try:
+            x = float(parties[0])
+            y = float(parties[1])
+            z = float(parties[2])
+            return (x, y, z)
+        except ValueError as e:
+            for p in parties:
+                try:
+                    float(p)
+                except:
+                    print(f"Error on parameter '{p}': {e}")
+            continue
 
-def create_position(x: int, y: int, z: int) -> tuple:
-    return tuple([x, y, z])
-
-
-def parsing(pos: str) -> tuple:
-    try:
-        pos = pos.split(",")
-        if len(pos) != 3:
-            raise ValueError("Not enough coordinates")
-        x = int(pos[0])
-        y = int(pos[1])
-        z = int(pos[2])
-        print(f"Parsed position: ({x}, {y}, {z})")
-        return create_position(x, y, z)
-    except ValueError as error:
-        print(f"Error parsing coordinates: {error}")
-        print(f"Error details - Type: ValueError, "
-              f"Args: {error.args}")
-        return None
-
-
-def distance(p1: tuple, p2: tuple) -> float:
-    return math.sqrt((p2[0] - p1[0])
-                     ** 2 + (p2[1] - p1[1])
-                     ** 2 + (p2[2] - p1[2]) ** 2)
-
+def main():
+    print("=== Game Coordinate System ===")
+    print("Get a first set of coordinates")
+    pos1 = get_player_pos()
+    print(f"Got a first tuple: {pos1}")
+    print(f"It includes: X={pos1[0]}, Y={pos1[1]}, Z={pos1[2]}")
+    dist1 = math.sqrt(pos1[0]**2 + pos1[1]**2 + pos1[2]**2)
+    print(f"Distance to center: {round(dist1, 4)}")
+    print("Get a second set of coordinates")
+    pos2 = get_player_pos()
+    dist2 = math.sqrt((pos2[0] - pos1[0])**2 + (pos2[1] - pos1[1])**2 + (pos2[2] - pos1[2])**2)
+    print(f"Distance between the 2 sets of coordinates: {round(dist2, 4)}")
 
 if __name__ == "__main__":
-    print("=== Game Coordinate System ===")
-    print()
-    origin = tuple([0, 0, 0])
-    pos0 = create_position(10, 20, 5)
-    print(f"Position created: ({pos0[0]}, {pos0[1]}, {pos0[2]})")
-    distance0 = distance(origin, pos0)
-    print(f"Distance between ({origin[0]}, {origin[1]}, {origin[2]}) and "
-          f"({pos0[0]}, {pos0[1]}, {pos0[2]}): {distance0:.2f}")
-    print()
-    print("Parsing coordinates: \"3,4,0\"")
-    pos1 = parsing("3,4,0")
-    distance1 = distance(origin, pos1)
-    print(f"Distance between ({origin[0]}, {origin[1]}, {origin[2]}) and "
-          f"({pos1[0]}, {pos1[1]}, {pos1[2]}): {distance1:.1f}")
-    print()
-    print("Parsing invalid coordinates: \"abc,def,ghi\"")
-    parsing("abc,def,ghi")
-    print()
-    print("Unpacking demonstration:")
-    player = create_position(3, 4, 0)
-    print(f"Player at x={player[0]}, y={player[1]}, z={player[2]}")
-    x, y, z = player
-    print(f"Coordinates: X={x}, Y={y}, Z={z}")
+    main()
